@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <application
+        android:name=".EscaqueApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Escaque"
+        tools:targetApi="35">
+
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Escaque.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.errors.DeepLinkActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Escaque.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="escaque" android:host="coleccion" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.auth.WelcomeActivity" />
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.auth.RegisterActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.account.AccountActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity android:name=".ui.home.HomeActivity" />
+        <activity android:name=".ui.explore.ExploreActivity" />
+        <activity android:name=".ui.collections.MyCollectionsActivity" />
+        <activity android:name=".ui.profile.ProfileActivity" />
+
+        <activity
+            android:name=".ui.collections.CollectionDetailActivity"
+            android:parentActivityName=".ui.home.HomeActivity" />
+        <activity
+            android:name=".ui.collections.CollectionFormActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.collections.PuzzlePickerActivity" />
+
+        <activity
+            android:name=".ui.importpgn.ImportPgnActivity"
+            android:exported="true"
+            android:label="@string/import_title"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/x-chess-pgn" />
+                <data android:mimeType="application/vnd.chess-pgn" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-chess-pgn" />
+                <data android:mimeType="application/vnd.chess-pgn" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.puzzle.PuzzleActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.finales.FinalesActivity"
+            android:parentActivityName=".ui.home.HomeActivity" />
+        <activity
+            android:name=".ui.play.PlayActivity"
+            android:parentActivityName=".ui.home.HomeActivity"
+            android:screenOrientation="portrait" />
+
+        <activity android:name=".ui.settings.SettingsActivity" />
+        <activity android:name=".ui.help.HelpActivity" />
+        <activity android:name=".ui.licenses.LicensesActivity" />
+        <activity android:name=".ui.errors.NotFoundActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.ficheros"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>
