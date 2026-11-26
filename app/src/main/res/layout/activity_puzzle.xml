@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Escaque.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:menu="@menu/menu_puzzle"
+        app:navigationContentDescription="@string/back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        tools:subtitle="Rating 820"
+        tools:title="Puzzle 43 de 120" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/space_m"
+                    android:paddingEnd="@dimen/space_m"
+                    android:paddingBottom="@dimen/space_s">
+
+                    <View
+                        android:id="@+id/sideDot"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_side_white" />
+
+                    <TextView
+                        android:id="@+id/sideText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_s"
+                        android:layout_weight="1"
+                        android:textAppearance="@style/TextAppearance.Escaque.CardTitle"
+                        tools:text="Juegan blancas" />
+
+                    <TextView
+                        android:id="@+id/timer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:drawablePadding="4dp"
+                        android:gravity="center_vertical"
+                        android:importantForAccessibility="no"
+                        android:textAppearance="@style/TextAppearance.Escaque.Moves"
+                        app:drawableStartCompat="@drawable/ic_today"
+                        app:drawableTint="@color/text_muted"
+                        tools:text="0:09" />
+                </LinearLayout>
+
+                <com.escaque.app.ui.board.BoardView
+                    android:id="@+id/board"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:layout_marginEnd="@dimen/space_s" />
+
+                <TextView
+                    android:id="@+id/goalTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_m"
+                    android:layout_marginTop="@dimen/space_m"
+                    android:layout_marginEnd="@dimen/space_m"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.Escaque.Section"
+                    tools:text="Encuentra el mate en 1" />
+
+                <LinearLayout
+                    android:id="@+id/feedback"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_m"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:layout_marginEnd="@dimen/space_m"
+                    android:background="@drawable/bg_feedback"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:id="@+id/feedbackIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:importantForAccessibility="no"
+                        app:srcCompat="@drawable/ic_info"
+                        app:tint="@color/info" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:accessibilityLiveRegion="polite"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/feedbackTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Escaque.CardTitle"
+                            android:visibility="gone"
+                            tools:text="Esa no es la jugada" />
+
+                        <TextView
+                            android:id="@+id/feedbackText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Escaque.Body"
+                            tools:text="Toca la torre y después la casilla de destino." />
+                    </LinearLayout>
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/engineProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="true"
+                        android:visibility="gone"
+                        app:indicatorSize="20dp"
+                        app:trackThickness="3dp" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:id="@+id/movesScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:paddingStart="@dimen/space_m"
+                    android:paddingEnd="@dimen/space_m"
+                    android:scrollbars="none">
+
+                    <TextView
+                        android:id="@+id/movesText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="24dp"
+                        android:textAppearance="@style/TextAppearance.Escaque.Moves"
+                        tools:text="1. Ra8#" />
+                </HorizontalScrollView>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout
+            android:id="@+id/errorState"
+            style="@style/Escaque.StateBox"
+            android:visibility="gone">
+
+            <ImageView
+                style="@style/Escaque.StateIcon"
+                app:srcCompat="@drawable/ic_warning"
+                app:tint="@color/error" />
+
+            <TextView
+                android:id="@+id/errorText"
+                style="@style/Escaque.StateText" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/retry"
+                app:icon="@drawable/ic_refresh" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_s">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHint"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/hint"
+            app:icon="@drawable/ic_lightbulb" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUndo"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/undo"
+            app:icon="@drawable/ic_undo" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSolution"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/solution"
+            app:icon="@drawable/ic_visibility" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNext"
+            style="@style/Widget.Escaque.Button.Text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/skip"
+            app:icon="@drawable/ic_skip_next" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/engineHost"
+        android:layout_width="1dp"
+        android:layout_height="1dp" />
+</LinearLayout>

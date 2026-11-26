@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="@dimen/space_m">
+
+    <ImageButton
+        android:id="@+id/promoQueen"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/queen"
+        android:scaleType="fitCenter" />
+
+    <ImageButton
+        android:id="@+id/promoRook"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/rook"
+        android:scaleType="fitCenter" />
+
+    <ImageButton
+        android:id="@+id/promoBishop"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/bishop"
+        android:scaleType="fitCenter" />
+
+    <ImageButton
+        android:id="@+id/promoKnight"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/knight"
+        android:scaleType="fitCenter" />
+</LinearLayout>

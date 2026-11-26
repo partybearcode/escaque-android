@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Escaque.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:menu="@menu/menu_home"
+        app:title="@string/brand_name" />
+
+    <TextView
+        android:id="@+id/offlineBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/warning_soft"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:text="@string/offline_banner"
+        android:textColor="@color/text"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_cloud_off"
+        app:drawableTint="@color/warning" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_m"
+            android:paddingEnd="@dimen/space_m"
+            android:paddingBottom="@dimen/space_l">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/greeting"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Escaque.Headline"
+                    tools:text="Hola, raul" />
+
+                <TextView
+                    android:id="@+id/levelBadge"
+                    style="@style/Widget.Escaque.Badge"
+                    android:drawablePadding="4dp"
+                    tools:text="Nv. 7 Caballo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/guestBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:background="@drawable/bg_alert_info"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/home_guest_banner"
+                    android:textAppearance="@style/TextAppearance.Escaque.Body" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuestRegister"
+                    style="@style/Widget.Escaque.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_guest_action" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/statsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        style="@style/Escaque.StatColumn">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_fire"
+                            app:tint="@color/warning" />
+
+                        <TextView
+                            android:id="@+id/statStreak"
+                            style="@style/Escaque.StatValue"
+                            tools:text="5 días" />
+
+                        <TextView
+                            style="@style/Escaque.StatLabel"
+                            android:text="@string/streak_label" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/Escaque.StatColumn">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_trophy"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            android:id="@+id/statRating"
+                            style="@style/Escaque.StatValue"
+                            tools:text="1 284" />
+
+                        <TextView
+                            style="@style/Escaque.StatLabel"
+                            android:text="@string/rating_label" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/Escaque.StatColumn">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:importantForAccessibility="no"
+                            app:srcCompat="@drawable/ic_star"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:id="@+id/statXp"
+                            style="@style/Escaque.StatValue"
+                            tools:text="40/100" />
+
+                        <TextView
+                            android:id="@+id/statXpLabel"
+                            style="@style/Escaque.StatLabel"
+                            tools:text="XP nivel 8" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDaily"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <com.escaque.app.ui.board.BoardView
+                        android:id="@+id/dailyBoard"
+                        android:layout_width="104dp"
+                        android:layout_height="104dp"
+                        android:importantForAccessibility="no" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/daily_puzzle"
+                            android:textAppearance="@style/TextAppearance.Escaque.Overline" />
+
+                        <TextView
+                            android:id="@+id/dailyTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textAppearance="@style/TextAppearance.Escaque.CardTitle"
+                            tools:text="Juegan blancas y ganan" />
+
+                        <TextView
+                            android:id="@+id/dailyMeta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.Escaque.Muted"
+                            tools:text="Dificultad 4 de 10" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDaily"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_s"
+                            android:text="@string/solve"
+                            app:icon="@drawable/ic_play" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:id="@+id/continueHeader"
+                style="@style/Escaque.SectionHeader">
+
+                <TextView
+                    style="@style/Escaque.SectionTitle"
+                    android:text="@string/home_continue" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/seeAllContinue"
+                    style="@style/Widget.Escaque.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/see_all" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/continueCard"
+                layout="@layout/item_collection" />
+
+            <LinearLayout
+                android:id="@+id/forYouHeader"
+                style="@style/Escaque.SectionHeader">
+
+                <TextView
+                    style="@style/Escaque.SectionTitle"
+                    android:text="@string/home_for_you" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/seeAllForYou"
+                    style="@style/Widget.Escaque.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/see_all" />
+            </LinearLayout>
+
+            <include
+                android:id="@+id/forYouCard"
+                layout="@layout/item_collection" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardFinales"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_l"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/Escaque.RowCard">
+
+                    <ImageView
+                        style="@style/Escaque.RowIcon"
+                        app:srcCompat="@drawable/ic_grid" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_offline_title"
+                            android:textAppearance="@style/TextAppearance.Escaque.CardTitle" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_offline_sub"
+                            android:textAppearance="@style/TextAppearance.Escaque.Muted" />
+
+                        <TextView
+                            android:id="@+id/finalesSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/success"
+                            android:textSize="13sp"
+                            tools:text="3 de 1864" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPlay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/Escaque.RowCard">
+
+                    <ImageView
+                        style="@style/Escaque.RowIcon"
+                        app:srcCompat="@drawable/ic_play" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_play_title"
+                            android:textAppearance="@style/TextAppearance.Escaque.CardTitle" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_play_sub"
+                            android:textAppearance="@style/TextAppearance.Escaque.Muted" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardImport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout style="@style/Escaque.RowCard">
+
+                    <ImageView
+                        style="@style/Escaque.RowIcon"
+                        app:srcCompat="@drawable/ic_upload" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_import_title"
+                            android:textAppearance="@style/TextAppearance.Escaque.CardTitle" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_import_sub"
+                            android:textAppearance="@style/TextAppearance.Escaque.Muted" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/bottomNav"
+        layout="@layout/view_bottom_nav" />
+</LinearLayout>

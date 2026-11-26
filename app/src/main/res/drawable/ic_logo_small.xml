@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:name="board">
+        <path android:fillColor="@color/logo_light" android:pathData="M27,27h18v18h-18z"/>
+        <path android:fillColor="@color/logo_green" android:pathData="M45,27h18v18h-18z"/>
+        <path android:fillColor="@color/logo_light" android:pathData="M63,27h18v18h-18z"/>
+        <path android:fillColor="@color/logo_green" android:pathData="M27,45h18v18h-18z"/>
+        <path android:fillColor="@color/logo_light" android:pathData="M45,45h18v18h-18z"/>
+        <path android:fillColor="@color/logo_green" android:pathData="M63,45h18v18h-18z"/>
+        <path android:fillColor="@color/logo_light" android:pathData="M27,63h18v18h-18z"/>
+        <path android:fillColor="@color/logo_green" android:pathData="M45,63h18v18h-18z"/>
+        <path android:fillColor="@color/logo_light" android:pathData="M63,63h18v18h-18z"/>
+    </group>
+    <path
+        android:name="knight_path"
+        android:pathData="M36,72L36,36L54,36"
+        android:strokeColor="@color/logo_gold"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:name="knight_dot"
+        android:fillColor="@color/logo_gold"
+        android:pathData="M48,36a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" />
+</vector>

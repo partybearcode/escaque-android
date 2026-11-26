@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Stockfish</title></head>
+<body>
+<script>
+// Puente entre la app y stockfish.js (GPLv3, https://github.com/nmrugg/stockfish.js).
+// Primero intenta un Web Worker; si falla, carga el motor en la propia página.
+(function () {
+  var ENGINE = 'stockfish/stockfish-19-lite-single.js';
+  var WASM = 'stockfish/stockfish-19-lite-single.wasm';
+  var post = null, queue = [], fellBack = false;
+
+  function out(line) { AndroidEngine.onLine(String(line)); }
+
+  window.escaque = {
+    send: function (cmd) { if (post) post(cmd); else queue.push(cmd); }
+  };
+
+  function ready(fn) {
+    if (post) return;
+    post = fn;
+    out('@ready');
+    queue.splice(0).forEach(fn);
+  }
+
+  function mainThread() {
+    if (fellBack) return;
+    fellBack = true;
+    var s = document.createElement('script');
+    s.src = ENGINE;
+    s.onload = function () {
+      var factory = s._exports;
+      if (typeof factory !== 'function') { out('@error sin fábrica'); return; }
+      var cfg = {
+        locateFile: function (p) { return p.indexOf('.wasm') > -1 ? WASM : p; },
+        listener: out
+      };
+      factory(cfg).then(function (mod) {
+        // misma cola que usa stockfish.js en su Worker: "go" y "setoption" esperan a que acabe la búsqueda
+        var pending = [];
+        function exec(cmd) { mod.ccall('command', null, ['string'], [cmd]); }
+        function flush() {
+          while (pending.length && !(mod._isSearching && mod._isSearching())) exec(pending.shift());
+        }
+        mod.onDoneSearching = function () { setTimeout(flush, 1); };
+        ready(function (cmd) {
+          cmd = cmd.trim();
+          if (cmd.indexOf('go') === 0 || cmd.indexOf('setoption') === 0) pending.push(cmd); else exec(cmd);
+          flush();
+        });
+      }, function (e) { out('@error ' + e); });
+    };
+    s.onerror = function () { out('@error script'); };
+    document.body.appendChild(s);
+  }
+
+  try {
+    var worker = new Worker(ENGINE + '#' + encodeURIComponent(location.origin + '/assets/engine/' + WASM));
+    worker.onmessage = function (e) {
+      var line = String(e.data);
+      if (!post) {
+        if (line.indexOf('uciok') === 0) ready(function (cmd) { worker.postMessage(cmd); });
+        return;
+      }
+      out(line);
+    };
+    worker.onerror = function () { if (!post) { worker.terminate(); mainThread(); } };
+    worker.postMessage('uci');
+    setTimeout(function () { if (!post) { worker.terminate(); mainThread(); } }, 15000);
+  } catch (e) {
+    mainThread();
+  }
+})();
+</script>
+</body>
+</html>

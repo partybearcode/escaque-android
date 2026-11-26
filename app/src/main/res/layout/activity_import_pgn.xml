@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Escaque.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/close"
+        app:navigationIcon="@drawable/ic_close"
+        app:title="@string/import_title" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_m">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/import_intro"
+                android:textAppearance="@style/TextAppearance.Escaque.Body"
+                android:textColor="@color/text_muted" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Escaque.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m">
+
+                <LinearLayout
+                    style="@style/Escaque.RowCard"
+                    android:padding="@dimen/space_m">
+
+                    <ImageView
+                        style="@style/Escaque.RowIcon"
+                        app:srcCompat="@drawable/ic_file" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/fileName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="middle"
+                            android:singleLine="true"
+                            android:text="@string/import_no_file"
+                            android:textAppearance="@style/TextAppearance.Escaque.CardTitle" />
+
+                        <TextView
+                            android:id="@+id/fileHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/import_file_hint"
+                            android:textAppearance="@style/TextAppearance.Escaque.Muted" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPick"
+                style="@style/Widget.Escaque.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:text="@string/import_pick"
+                app:icon="@drawable/ic_upload" />
+
+            <LinearLayout
+                android:id="@+id/reading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    app:indicatorSize="24dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/import_reading"
+                    android:textAppearance="@style/TextAppearance.Escaque.Body" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/fileError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:accessibilityLiveRegion="assertive"
+                android:background="@drawable/bg_alert_error"
+                android:drawablePadding="12dp"
+                android:padding="12dp"
+                android:textAppearance="@style/TextAppearance.Escaque.Body"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_warning"
+                app:drawableTint="@color/error" />
+
+            <LinearLayout
+                android:id="@+id/summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.Escaque.Section"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/import_summary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:orientation="horizontal">
+
+                    <LinearLayout style="@style/Escaque.ResultTile">
+
+                        <TextView
+                            android:id="@+id/statPuzzles"
+                            style="@style/Escaque.StatValue"
+                            android:textColor="@color/primary"
+                            tools:text="1440" />
+
+                        <TextView
+                            style="@style/Escaque.StatLabel"
+                            android:text="@string/import_stat_puzzles" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/Escaque.ResultTile">
+
+                        <TextView
+                            android:id="@+id/statGames"
+                            style="@style/Escaque.StatValue"
+                            tools:text="14401" />
+
+                        <TextView
+                            style="@style/Escaque.StatLabel"
+                            android:text="@string/import_stat_games" />
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/Escaque.ResultTile">
+
+                        <TextView
+                            android:id="@+id/statSkipped"
+                            style="@style/Escaque.StatValue"
+                            tools:text="12961" />
+
+                        <TextView
+                            style="@style/Escaque.StatLabel"
+                            android:text="@string/import_stat_skipped" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/skippedDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:textAppearance="@style/TextAppearance.Escaque.Muted"
+                    tools:text="12.959 repetidas, 2 partidas sin posición inicial" />
+
+                <TextView
+                    android:id="@+id/limitWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:background="@drawable/bg_alert_warning"
+                    android:drawablePadding="12dp"
+                    android:padding="12dp"
+                    android:textAppearance="@style/TextAppearance.Escaque.Body"
+                    android:visibility="gone"
+                    app:drawableStartCompat="@drawable/ic_warning"
+                    app:drawableTint="@color/warning" />
+
+                <LinearLayout
+                    android:id="@+id/form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.Escaque.Section"
+                        android:layout_marginTop="@dimen/space_l"
+                        android:text="@string/import_collection" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/layoutName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:hint="@string/field_name">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/inputName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionNext"
+                            android:inputType="textCapSentences"
+                            android:maxLength="80" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/layoutDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_s"
+                        android:hint="@string/field_description"
+                        app:counterEnabled="true"
+                        app:counterMaxLength="500"
+                        app:helperText="@string/field_description_help">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/inputDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:inputType="textCapSentences|textMultiLine"
+                            android:maxLength="500"
+                            android:minLines="2" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        android:id="@+id/destinationNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_m"
+                        android:background="@drawable/bg_feedback"
+                        android:drawablePadding="12dp"
+                        android:padding="12dp"
+                        android:textAppearance="@style/TextAppearance.Escaque.Body"
+                        app:drawableStartCompat="@drawable/ic_info"
+                        app:drawableTint="@color/info" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/serverError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:accessibilityLiveRegion="assertive"
+                android:background="@drawable/bg_alert_error"
+                android:drawablePadding="12dp"
+                android:padding="12dp"
+                android:textAppearance="@style/TextAppearance.Escaque.Body"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_warning"
+                app:drawableTint="@color/error" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="@dimen/space_m">
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/uploading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/space_s"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnImport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="@string/import_button" />
+    </LinearLayout>
+</LinearLayout>

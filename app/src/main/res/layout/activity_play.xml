@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.Escaque.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:menu="@menu/menu_play"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/play_title"
+        tools:subtitle="Nivel 8, juegas con blancas" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/opponentLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/space_m"
+                android:paddingEnd="@dimen/space_m"
+                android:paddingBottom="@dimen/space_s"
+                android:textStyle="bold"
+                tools:text="Stockfish, nivel 8" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.escaque.app.ui.board.EvalBarView
+                    android:id="@+id/evalBar"
+                    android:layout_width="@dimen/eval_bar_width"
+                    android:layout_height="match_parent" />
+
+                <com.escaque.app.ui.board.BoardView
+                    android:id="@+id/board"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_m"
+                android:paddingTop="@dimen/space_s"
+                android:paddingEnd="@dimen/space_m">
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityLiveRegion="polite"
+                    android:textStyle="bold"
+                    tools:text="Te toca" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/thinking"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorSize="20dp"
+                    app:trackThickness="3dp" />
+
+                <TextView
+                    android:id="@+id/evalText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_s"
+                    android:textAppearance="@style/TextAppearance.Escaque.Moves"
+                    android:textColor="@color/gold"
+                    tools:text="+0.35" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/movesText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/space_m"
+                android:background="@drawable/bg_feedback"
+                android:minHeight="72dp"
+                android:padding="12dp"
+                android:textAppearance="@style/TextAppearance.Escaque.Moves"
+                tools:text="1. e4 e5 2. Nf3 Nc6" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_s">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUndo"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/undo"
+            app:icon="@drawable/ic_undo" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHint"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/hint"
+            app:icon="@drawable/ic_lightbulb" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFlip"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/flip"
+            app:icon="@drawable/ic_swap_vert" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNew"
+            style="@style/Widget.Escaque.ActionButton"
+            android:text="@string/new_game"
+            app:icon="@drawable/ic_refresh" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/engineHost"
+        android:layout_width="1dp"
+        android:layout_height="1dp" />
+</LinearLayout>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_help"
+        android:icon="@drawable/ic_help"
+        android:title="@string/help"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_save"
+        android:icon="@drawable/ic_bookmark_add"
+        android:title="@string/save_to_collection"
+        android:visible="false"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_analyze"
+        android:title="@string/analyze"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_flip"
+        android:title="@string/flip"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_restart"
+        android:title="@string/restart"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_play_from_here"
+        android:title="@string/play_from_here"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_related"
+        android:title="@string/related_puzzle"
+        android:visible="false"
+        app:showAsAction="never" />
+</menu>

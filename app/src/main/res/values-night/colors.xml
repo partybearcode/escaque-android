@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0D1F19</color>
+    <color name="surface">#163027</color>
+    <color name="surface_high">#1E3D32</color>
+    <color name="divider">#2A4A3E</color>
+    <color name="text">#EDE6D3</color>
+    <color name="text_muted">#A9B5AD</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="on_gold">#0D1F19</color>
+    <color name="primary">#2A845F</color>
+    <color name="primary_hover">#22684D</color>
+    <color name="gold">#E3B341</color>
+    <color name="error">#F07A68</color>
+    <color name="success">#5BC48E</color>
+    <color name="warning">#F0A23B</color>
+    <color name="info">#6FA8DC</color>
+    <color name="danger">#C8442F</color>
+    <color name="gold_soft">#2F371F</color>
+    <color name="info_soft">#1D3538</color>
+    <color name="success_soft">#1A392C</color>
+    <color name="error_soft">#302921</color>
+    <color name="warning_soft">#313420</color>
+    <color name="primary_soft">#1E4C3B</color>
+    <color name="snackbar_bg">#1E3D32</color>
+
+    <color name="status_new">#2A4A3E</color>
+    <color name="status_solved">#2F8F6A</color>
+    <color name="status_failed">#B5503F</color>
+</resources>
