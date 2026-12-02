@@ -2,41 +2,48 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory app:title="@string/pref_cat_accessibility">
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/pref_cat_accessibility">
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="false"
             app:key="dark_mode"
             app:summary="@string/pref_dark_mode_summary"
             app:title="@string/pref_dark_mode" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="false"
             app:key="large_text"
             app:summary="@string/pref_large_text_summary"
             app:title="@string/pref_large_text" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="false"
             app:key="board_reader"
             app:summary="@string/pref_board_reader_summary"
             app:title="@string/pref_board_reader" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="false"
             app:key="reduce_animations"
             app:summary="@string/pref_reduce_animations_summary"
             app:title="@string/pref_reduce_animations" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="true"
             app:key="sound"
             app:summary="@string/pref_sound_summary"
             app:title="@string/pref_sound" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="true"
             app:key="vibration"
             app:summary="@string/pref_vibration_summary"
             app:title="@string/pref_vibration" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/pref_cat_board">
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/pref_cat_board">
         <ListPreference
+            app:iconSpaceReserved="false"
             app:defaultValue="club"
             app:entries="@array/board_theme_names"
             app:entryValues="@array/board_theme_keys"
@@ -44,18 +51,21 @@
             app:title="@string/pref_board_theme"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="true"
             app:key="coordinates"
             app:title="@string/pref_coordinates" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="true"
             app:key="legal_moves"
             app:summary="@string/pref_legal_moves_summary"
             app:title="@string/pref_legal_moves" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/pref_cat_engine">
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/pref_cat_engine">
         <SeekBarPreference
+            app:iconSpaceReserved="false"
             android:max="20"
             app:defaultValue="8"
             app:key="engine_skill"
@@ -64,6 +74,7 @@
             app:summary="@string/pref_engine_skill_summary"
             app:title="@string/pref_engine_skill" />
         <ListPreference
+            app:iconSpaceReserved="false"
             app:defaultValue="800"
             app:entries="@array/engine_time_names"
             app:entryValues="@array/engine_time_values"
@@ -71,38 +82,45 @@
             app:title="@string/pref_engine_time"
             app:useSimpleSummaryProvider="true" />
         <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
             app:defaultValue="true"
             app:key="engine_check"
             app:summary="@string/pref_engine_check_summary"
             app:title="@string/pref_engine_check" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/pref_cat_account">
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/pref_cat_account">
         <Preference
+            app:iconSpaceReserved="false"
             app:key="account"
             app:selectable="false"
             app:title="@string/pref_account_guest" />
         <Preference
+            app:iconSpaceReserved="false"
             app:key="account_action"
             app:title="@string/pref_login" />
     </PreferenceCategory>
 
-    <PreferenceCategory app:title="@string/pref_cat_server">
+    <PreferenceCategory app:iconSpaceReserved="false" app:title="@string/pref_cat_server">
         <EditTextPreference
+            app:iconSpaceReserved="false"
             app:dialogMessage="@string/pref_api_url_dialog"
             app:key="api_url"
             app:title="@string/pref_api_url" />
         <Preference
+            app:iconSpaceReserved="false"
             app:key="test_connection"
             app:summary="@string/pref_test_connection_summary"
             app:title="@string/pref_test_connection" />
     </PreferenceCategory>
 
-    <PreferenceCategory>
+    <PreferenceCategory app:iconSpaceReserved="false">
         <Preference
+            app:iconSpaceReserved="false"
             app:key="help"
             app:title="@string/pref_help" />
         <Preference
+            app:iconSpaceReserved="false"
             app:key="licenses"
             app:title="@string/pref_licenses" />
     </PreferenceCategory>

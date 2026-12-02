@@ -8,7 +8,7 @@
     android:checkable="true"
     android:clickable="true"
     android:focusable="true"
-    app:checkedIconTint="@color/primary"
+    app:checkedIcon="@null"
     app:strokeColor="@color/card_stroke_checkable">
 
     <LinearLayout

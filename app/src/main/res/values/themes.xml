@@ -10,6 +10,7 @@
         <item name="colorSecondaryContainer">@color/primary_soft</item>
         <item name="colorOnSecondaryContainer">@color/text</item>
         <item name="colorTertiary">@color/gold</item>
+        <item name="colorAccent">@color/primary</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="colorOnBackground">@color/text</item>
         <item name="colorSurface">@color/bg</item>
@@ -39,6 +40,7 @@
         <item name="snackbarStyle">@style/Widget.Escaque.Snackbar</item>
         <item name="snackbarButtonStyle">@style/Widget.Escaque.Snackbar.Button</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.Escaque.Dialog</item>
+        <item name="linearProgressIndicatorStyle">@style/Widget.Escaque.LinearProgress</item>
     </style>
 
     <style name="Theme.Escaque.Splash">
@@ -129,6 +131,7 @@
     </style>
 
     <style name="Widget.Escaque.Button" parent="Widget.Material3.Button">
+        <item name="iconGravity">textStart</item>
         <item name="android:minHeight">48dp</item>
         <item name="backgroundTint">@color/button_primary_bg</item>
         <item name="android:textColor">@color/on_primary</item>
@@ -139,6 +142,7 @@
     </style>
 
     <style name="Widget.Escaque.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="iconGravity">textStart</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:textColor">@color/text</item>
         <item name="iconTint">@color/text</item>
@@ -160,6 +164,7 @@
     </style>
 
     <style name="Widget.Escaque.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="iconGravity">textStart</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:textColor">@color/primary</item>
         <item name="iconTint">@color/primary</item>
@@ -189,6 +194,10 @@
 
     <style name="Widget.Escaque.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/primary_soft</item>
+    </style>
+
+    <style name="Widget.Escaque.LinearProgress" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="trackStopIndicatorSize">0dp</item>
     </style>
 
     <style name="Widget.Escaque.Snackbar" parent="Widget.Material3.Snackbar">

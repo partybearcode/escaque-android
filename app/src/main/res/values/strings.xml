@@ -219,7 +219,7 @@
     <string name="form_public_help">Otros usuarios podrán verla y copiarla</string>
     <string name="form_errors_title">Revisa los %d campos marcados</string>
     <string name="form_errors_detail">Todavía no se ha guardado nada.</string>
-    <string name="error_name">El nombre es obligatorio (3 a 80 caracteres)</string>
+    <string name="error_name">Escribe entre 3 y 80 caracteres</string>
     <string name="error_description">Máximo 500 caracteres</string>
     <string name="error_cover">Tiene que empezar por http:// o https://</string>
     <string name="form_discard_title">¿Salir sin guardar?</string>

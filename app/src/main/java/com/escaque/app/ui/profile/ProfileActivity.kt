@@ -324,6 +324,8 @@ private fun Header(user: UsuarioDto) {
             color = MaterialTheme.colorScheme.primary,
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
         )
         Spacer(Modifier.height(4.dp))
         Text(
@@ -425,7 +427,7 @@ private fun RatingChart(stats: EstadisticasDto?) {
         }
         Spacer(Modifier.height(8.dp))
         Row {
-            Text(points.min().toString(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(points.first().toString(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.weight(1f))
             Text(
                 points.last().toString(),
