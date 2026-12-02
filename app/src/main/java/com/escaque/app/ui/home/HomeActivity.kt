@@ -25,7 +25,6 @@ import com.escaque.app.ui.puzzle.PuzzleActivity
 import com.escaque.app.ui.settings.SettingsActivity
 import com.escaque.chess.Puzzle
 import com.escaque.chess.Side
-import java.text.NumberFormat
 
 class HomeActivity : BaseActivity() {
 
@@ -53,7 +52,7 @@ class HomeActivity : BaseActivity() {
         binding.seeAllForYou.setOnClickListener { openTopLevel(this, R.id.nav_explore) }
 
         vm.state.collectWhileStarted(::render)
-        vm.pendingSent.collectWhileStarted { snack(binding.root, getString(R.string.pending_sent, it)) }
+        vm.pendingSent.collectWhileStarted { snack(binding.root, resources.getQuantityString(R.plurals.pending_sent, it, it)) }
     }
 
     /** Recarga los datos cada vez que se vuelve al Inicio. */
@@ -84,8 +83,8 @@ class HomeActivity : BaseActivity() {
         }
         binding.greeting.text = getString(R.string.home_hello, user.nombreUsuario)
         Labels.badge(binding.levelBadge, getString(R.string.level_badge, user.nivel, Labels.levelName(this, user.nivel)), R.color.gold)
-        binding.statStreak.text = getString(R.string.streak_days, user.rachaActual)
-        binding.statRating.text = NumberFormat.getIntegerInstance().format(user.rating)
+        binding.statStreak.text = resources.getQuantityString(R.plurals.streak_days, user.rachaActual, user.rachaActual)
+        binding.statRating.text = user.rating.toString()
         binding.statXp.text = getString(R.string.xp_progress, user.xpEnNivel, UsuarioDto.XP_POR_NIVEL)
         binding.statXpLabel.text = getString(R.string.xp_next_level, user.nivel + 1)
     }

@@ -47,14 +47,14 @@ object CollectionViews {
                 }
                 val difficulty = c.dificultad?.let { ", " + Labels.nivel(ctx, it).lowercase() }.orEmpty()
                 b.name.text = c.nombre
-                b.meta.text = ctx.getString(R.string.collection_meta, c.numPuzzles, extra + difficulty)
+                b.meta.text = ctx.resources.getQuantityString(R.plurals.collection_meta, c.numPuzzles, c.numPuzzles, extra + difficulty)
                 Labels.badge(b.badge, visibility, if (c.oficial) R.color.gold else if (c.publica) R.color.info else R.color.text_muted)
                 b.progress.text = Labels.progress(ctx, c.numPuzzles, c.resueltos ?: 0)
                 showBoard(b, c.fenPortada, theme)
             }
             is CollectionRow.Finales -> {
                 b.name.setText(R.string.local_collection_name)
-                b.meta.text = ctx.getString(R.string.collection_meta, row.total, ctx.getString(R.string.collection_offline_ready))
+                b.meta.text = ctx.resources.getQuantityString(R.plurals.collection_meta, row.total, row.total, ctx.getString(R.string.collection_offline_ready))
                 Labels.badge(b.badge, ctx.getString(R.string.collection_official), R.color.gold)
                 b.progress.text = Labels.progress(ctx, row.total, row.solved)
                 showBoard(b, CollectionRow.FINALES_FEN, theme)

@@ -27,7 +27,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import java.text.NumberFormat
 
 class PuzzleActivity : BaseActivity() {
 
@@ -222,9 +221,9 @@ class PuzzleActivity : BaseActivity() {
                 val diff = res.ratingDespues - res.ratingAntes
                 b.tiles.isVisible = true
                 b.xpValue.text = getString(R.string.result_xp, res.xpGanada)
-                b.ratingValue.text = NumberFormat.getIntegerInstance().format(res.ratingDespues)
+                b.ratingValue.text = res.ratingDespues.toString()
                 b.ratingLabel.text = getString(R.string.result_rating_label, if (diff >= 0) "+$diff" else "$diff")
-                b.streakValue.text = getString(R.string.streak_days, res.rachaActual)
+                b.streakValue.text = resources.getQuantityString(R.plurals.streak_days, res.rachaActual, res.rachaActual)
                 b.resultNote.isVisible = res.logrosNuevos.isNotEmpty()
                 b.resultNote.text = res.logrosNuevos.joinToString("\n") { getString(R.string.result_achievement, it.nombre) }
             }

@@ -34,6 +34,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -166,7 +168,11 @@ fun ProfileScreen(
                 }
                 items(state.achievements, key = { it.id }) { AchievementRow(it) }
                 item {
-                    OutlinedButton(onClick = onAccount, modifier = Modifier.fillMaxWidth().height(48.dp)) {
+                    OutlinedButton(
+                        onClick = onAccount,
+                        modifier = Modifier.fillMaxWidth().height(48.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+                    ) {
                         Icon(painterResource(R.drawable.ic_person), contentDescription = null)
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.profile_edit_account))
@@ -216,6 +222,13 @@ private fun BottomBar(onNavigate: (Int) -> Unit) {
                 onClick = { if (id != R.id.nav_profile) onNavigate(id) },
                 icon = { Icon(painterResource(icon), contentDescription = null) },
                 label = { Text(stringResource(label)) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = MaterialTheme.colorScheme.onSurface,
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                    unselectedIconColor = MaterialTheme.colorScheme.onSurface,
+                    unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+                ),
             )
         }
     }
@@ -335,15 +348,15 @@ private fun StatsGrid(user: UsuarioDto, stats: EstadisticasDto?) {
             StatTile(
                 stringResource(R.string.profile_solved),
                 (stats?.resueltos ?: 0).toString(),
-                stringResource(R.string.profile_of_attempts, stats?.intentos ?: 0),
+                (stats?.intentos ?: 0).let { pluralStringResource(R.plurals.profile_of_attempts, it, it) },
                 Modifier.weight(1f),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatTile(
                 stringResource(R.string.profile_streak),
-                stringResource(R.string.streak_days, streak),
-                stringResource(R.string.profile_record, record),
+                pluralStringResource(R.plurals.streak_days, streak, streak),
+                pluralStringResource(R.plurals.profile_record, record, record),
                 Modifier.weight(1f),
             )
             StatTile(

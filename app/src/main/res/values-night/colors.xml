@@ -23,6 +23,7 @@
     <color name="warning_soft">#313420</color>
     <color name="primary_soft">#1E4C3B</color>
     <color name="snackbar_bg">#1E3D32</color>
+    <color name="snackbar_action">#8FD9B6</color>
 
     <color name="status_new">#2A4A3E</color>
     <color name="status_solved">#2F8F6A</color>

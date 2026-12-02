@@ -71,7 +71,7 @@
                         android:gravity="center_vertical"
                         android:importantForAccessibility="no"
                         android:textAppearance="@style/TextAppearance.Escaque.Moves"
-                        app:drawableStartCompat="@drawable/ic_today"
+                        app:drawableStartCompat="@drawable/ic_timer"
                         app:drawableTint="@color/text_muted"
                         tools:text="0:09" />
                 </LinearLayout>

@@ -109,7 +109,7 @@ class CollectionDetailActivity : BaseActivity() {
         binding.cover.theme = s.board.theme
 
         val total = s.rows.size
-        binding.progressText.text = getString(R.string.detail_progress, total, s.solved)
+        binding.progressText.text = resources.getQuantityString(R.plurals.detail_progress, total, total, s.solved)
         binding.progressBar.max = maxOf(total, 1)
         binding.progressBar.setProgressCompat(s.solved, true)
         binding.btnStart.isEnabled = total > 0

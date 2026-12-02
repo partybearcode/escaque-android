@@ -66,8 +66,9 @@ class CollectionFormActivity : BaseActivity() {
     private fun render(s: FormState) {
         val e = s.errors
         val show = s.showErrors
-        binding.layoutName.error = if (show && e.name) getString(R.string.error_name) else null
-        binding.layoutName.helperText = getString(R.string.field_name_counter, s.form.name.length)
+        val nameError = show && e.name
+        binding.layoutName.helperText = if (nameError) null else getString(R.string.field_name_counter, s.form.name.length)
+        binding.layoutName.error = if (nameError) getString(R.string.error_name) else null
         binding.layoutDescription.error = if (e.description) getString(R.string.error_description) else null
         binding.layoutCover.error = if (show && e.cover) getString(R.string.error_cover) else null
 

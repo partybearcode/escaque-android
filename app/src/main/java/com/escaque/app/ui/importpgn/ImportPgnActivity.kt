@@ -15,13 +15,11 @@ import com.escaque.app.ui.base.BaseActivity
 import com.escaque.app.ui.collections.CollectionDetailActivity
 import com.escaque.app.ui.common.message
 import com.escaque.chess.PgnImport
-import java.text.NumberFormat
 
 class ImportPgnActivity : BaseActivity() {
 
     private lateinit var binding: ActivityImportPgnBinding
     private val vm: ImportPgnViewModel by viewModels { ImportPgnViewModel.Factory }
-    private val numbers = NumberFormat.getIntegerInstance()
 
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) vm.open(uri)
@@ -82,9 +80,9 @@ class ImportPgnActivity : BaseActivity() {
         val r = s.result
         binding.summary.isVisible = r != null
         if (r != null) {
-            binding.statPuzzles.text = numbers.format(r.puzzles.size)
-            binding.statGames.text = numbers.format(r.games)
-            binding.statSkipped.text = numbers.format(r.games - r.puzzles.size)
+            binding.statPuzzles.text = r.puzzles.size.toString()
+            binding.statGames.text = r.games.toString()
+            binding.statSkipped.text = (r.games - r.puzzles.size).toString()
             binding.skippedDetail.text = getString(R.string.import_skipped_detail, r.duplicates, r.withoutFen, r.invalid)
             binding.limitWarning.isVisible = r.puzzles.isEmpty() || r.puzzles.size > PgnImport.MAX_PUZZLES
             binding.limitWarning.text = if (r.puzzles.isEmpty()) getString(R.string.import_nothing)
@@ -99,7 +97,7 @@ class ImportPgnActivity : BaseActivity() {
 
         val count = minOf(r?.puzzles?.size ?: 0, PgnImport.MAX_PUZZLES)
         binding.btnImport.isEnabled = count > 0 && !s.uploading && !s.reading
-        binding.btnImport.text = if (count > 0) getString(R.string.import_button_count, count) else getString(R.string.import_button)
+        binding.btnImport.text = if (count > 0) resources.getQuantityString(R.plurals.import_button_count, count, count) else getString(R.string.import_button)
         binding.uploading.isVisible = s.uploading
         binding.serverError.isVisible = s.error != null
         binding.serverError.text = s.error?.message(this)

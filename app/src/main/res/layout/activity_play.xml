@@ -42,7 +42,9 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_s"
+                android:paddingEnd="@dimen/space_s">
 
                 <com.escaque.app.ui.board.EvalBarView
                     android:id="@+id/evalBar"
@@ -53,6 +55,7 @@
                     android:id="@+id/board"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/eval_bar_width"
                     android:layout_weight="1" />
             </LinearLayout>
 
@@ -109,6 +112,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="@dimen/space_s">
 
@@ -133,7 +137,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNew"
             style="@style/Widget.Escaque.ActionButton"
-            android:text="@string/new_game"
+            android:contentDescription="@string/new_game"
+            android:text="@string/new_game_short"
             app:icon="@drawable/ic_refresh" />
     </LinearLayout>
 

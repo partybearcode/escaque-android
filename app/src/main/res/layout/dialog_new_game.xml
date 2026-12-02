@@ -25,7 +25,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnWhite"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Escaque.Button.Toggle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -33,7 +33,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnBlack"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Escaque.Button.Toggle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -41,7 +41,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRandomSide"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.Escaque.Button.Toggle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

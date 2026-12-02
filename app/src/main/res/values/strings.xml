@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Escaque 2</string>
+    <string name="app_name">Escaque</string>
     <string name="brand_name">Escaque</string>
     <string name="tagline">Puzzles de ajedrez para afilar tu táctica</string>
     <string name="back">Volver</string>
@@ -73,7 +73,10 @@
     <string name="home_hello">Hola, %s</string>
     <string name="home_hello_guest">Hola, invitado</string>
     <string name="level_badge">Nv. %1$d %2$s</string>
-    <string name="streak_days">%d días</string>
+    <plurals name="streak_days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
     <string name="streak_label">Racha</string>
     <string name="rating_label">Rating</string>
     <string name="rating_value">Rating %d</string>
@@ -84,7 +87,7 @@
     <string name="home_continue">Continuar</string>
     <string name="home_for_you">Para ti</string>
     <string name="home_offline_title">Finales de estudio</string>
-    <string name="home_offline_sub">1.864 estudios, sin conexión y sin cuenta</string>
+    <string name="home_offline_sub">1864 estudios, sin conexión y sin cuenta</string>
     <string name="home_play_title">Jugar contra Stockfish</string>
     <string name="home_play_sub">Partida libre con nivel de 0 a 20</string>
     <string name="home_import_title">Importar una base de datos PGN</string>
@@ -111,7 +114,10 @@
     <string name="explore_empty_text">No encontramos colecciones de \"%s\" con estos filtros. Prueba con otra palabra.</string>
     <string name="explore_empty_text_no_query">No hay colecciones con estos filtros.</string>
     <string name="explore_clear_filters">Quitar filtros</string>
-    <string name="collection_meta">%1$d puzzles - %2$s</string>
+    <plurals name="collection_meta">
+        <item quantity="one">%1$d puzzle - %2$s</item>
+        <item quantity="other">%1$d puzzles - %2$s</item>
+    </plurals>
     <string name="collection_official">Oficial</string>
     <string name="collection_public">Pública</string>
     <string name="collection_private">Privada</string>
@@ -133,7 +139,10 @@
     <string name="server_error_text_generic">El servidor no responde. No es culpa tuya: vuelve a intentarlo en un momento.</string>
     <string name="attempt_queued_title">No se pudo guardar tu intento</string>
     <string name="attempt_queued_text">Lo guardamos en el móvil y lo reenviamos cuando vuelva la conexión.</string>
-    <string name="pending_sent">%d intentos guardados se han enviado al servidor.</string>
+    <plurals name="pending_sent">
+        <item quantity="one">%d intento guardado se ha enviado al servidor.</item>
+        <item quantity="other">%d intentos guardados se han enviado al servidor.</item>
+    </plurals>
     <string name="need_account_title">Inicia sesión para ver tus colecciones</string>
     <string name="need_account_text">Como invitado puedes resolver puzzles, pero para guardar colecciones y tu progreso necesitas una cuenta.</string>
     <string name="need_account_login">Iniciar sesión</string>
@@ -151,7 +160,10 @@
     <string name="not_found_text">El enlace que has abierto no existe o la colección se ha borrado.</string>
     <string name="not_found_home">Volver al inicio</string>
 
-    <string name="detail_progress">%1$d puzzles - %2$d resueltos</string>
+    <plurals name="detail_progress">
+        <item quantity="one">%1$d puzzle - %2$d resueltos</item>
+        <item quantity="other">%1$d puzzles - %2$d resueltos</item>
+    </plurals>
     <string name="detail_continue">Continuar en el puzzle %d</string>
     <string name="detail_start">Empezar la colección</string>
     <plurals name="puzzle_count">
@@ -184,7 +196,7 @@
     <string name="field_note">Nota</string>
     <string name="field_note_help">Opcional, hasta 200 caracteres</string>
     <string name="error_order">Escribe un número entre 1 y %d</string>
-    <string name="remove_from_collection">Quitar de la colección</string>
+    <string name="remove_from_collection">Quitar</string>
 
     <string name="picker_title">Añadir puzzles</string>
     <string name="picker_rating">Rating de %1$d a %2$d</string>
@@ -300,6 +312,7 @@
     <string name="play_subtitle">Nivel %1$d, juegas con %2$s</string>
     <string name="opponent_label">Stockfish, nivel %d</string>
     <string name="new_game">Nueva partida</string>
+    <string name="new_game_short">Nueva</string>
     <string name="play_as">Jugar con</string>
     <string name="white">Blancas</string>
     <string name="black">Negras</string>
@@ -325,8 +338,14 @@
     <string name="profile_next_level">Nivel %1$d %2$s</string>
     <string name="profile_xp">%1$d / %2$d XP</string>
     <string name="profile_solved">Resueltos</string>
-    <string name="profile_of_attempts">de %d intentos</string>
-    <string name="profile_record">Récord: %d días</string>
+    <plurals name="profile_of_attempts">
+        <item quantity="one">de %d intento</item>
+        <item quantity="other">de %d intentos</item>
+    </plurals>
+    <plurals name="profile_record">
+        <item quantity="one">Récord: %d día</item>
+        <item quantity="other">Récord: %d días</item>
+    </plurals>
     <string name="profile_accuracy">Acierto</string>
     <string name="profile_rating_chart">Evolución del rating</string>
     <string name="profile_rating_chart_desc">Gráfica del rating en los últimos intentos: empieza en %1$d y termina en %2$d</string>
@@ -433,7 +452,10 @@
     <string name="import_limit">Hay %1$d puzzles. Se importarán los %2$d primeros.</string>
     <string name="import_collection">Datos de la colección</string>
     <string name="import_button">Importar</string>
-    <string name="import_button_count">Importar %d puzzles</string>
+    <plurals name="import_button_count">
+        <item quantity="one">Importar %d puzzle</item>
+        <item quantity="other">Importar %d puzzles</item>
+    </plurals>
     <string name="import_need_account">Inicia sesión para importar bases de datos PGN.</string>
     <string name="import_menu">Importar PGN</string>
     <string name="my_filter_all">Todas</string>
